@@ -121,13 +121,30 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.04;lett
 .hang{transform-origin:50% 12%;animation:swing 6.5s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* hero — boutique scene, neon sign, featured dress */
-.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:min(880px,calc(100svh - 116px));overflow:hidden;isolation:isolate;background:var(--blush-3);--mx:0;--my:0}
-.hero-bg{position:absolute;inset:-4%;z-index:-3;transform:translate3d(calc(var(--mx)*-18px),calc(var(--my)*-12px + var(--sy,0)*.16px),0);transition:transform .9s var(--ease)}
-@keyframes kb{to{scale:1.02}}
-.hero-veil{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(255,250,248,.8) 0%,rgba(255,250,248,.45) 42%,rgba(255,250,248,0) 70%)}
-[dir=rtl] .hero-veil{background:linear-gradient(270deg,rgba(255,250,248,.8) 0%,rgba(255,250,248,.45) 42%,rgba(255,250,248,0) 70%)}
-.hero-veil::after{content:"";position:absolute;inset:0;background:var(--blush);mix-blend-mode:multiply;opacity:.22}
+/* hero — editorial split: copy + arched marble frame (her LED-lit mirrors) holding the featured dress */
+.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(24px,4vw,64px);min-height:min(820px,calc(100svh - 116px));padding-inline-end:clamp(24px,6vw,110px);overflow:hidden;isolation:isolate;background:var(--paper);--mx:0;--my:0}
+.hero::before{content:"";position:absolute;z-index:-1;inset-block:0;inset-inline-end:0;width:40%;background:linear-gradient(180deg,var(--blush-3),var(--blush-2))}
+.hero-art{position:relative;justify-self:center;width:min(430px,33vw);aspect-ratio:5/7;margin-block:clamp(48px,6vw,88px)}
+.arch,.arch-line{position:absolute;inset:0;border-radius:999px 999px 16px 16px}
+.arch-line{border:1px solid rgba(27,20,22,.3);translate:calc(18px - var(--mx)*10px) calc(-18px - var(--my)*8px);opacity:0;transition:translate .9s var(--ease),opacity 1.2s ease .7s}
+[dir=rtl] .arch-line{translate:calc(-18px - var(--mx)*10px) calc(-18px - var(--my)*8px)}
+.arch{overflow:hidden;background:#f6efec;box-shadow:0 0 0 1px rgba(255,79,176,.3),0 0 28px rgba(255,79,176,.2),0 40px 70px -40px rgba(110,30,62,.45);opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease) .15s,transform 1.4s var(--ease) .15s}
+.arch .marble{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.arch::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 0 44px rgba(255,79,176,.14);pointer-events:none}
+.arch-dress{position:absolute;left:8%;top:9%;width:84%;height:86%;object-fit:contain;object-position:50% 0;mix-blend-mode:multiply;transform-origin:50% 0;animation:swing 7s ease-in-out infinite;translate:calc(var(--mx)*6px) 0;transition:translate .9s var(--ease)}
+.hero-tag{position:absolute;z-index:2;inset-inline-start:-16%;bottom:10%;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:22px;row-gap:3px;padding:16px 16px 16px 20px;background:rgba(255,250,248,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 44px -24px rgba(80,20,45,.4);opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease) .95s,transform .9s var(--ease) .95s,box-shadow .3s}
+[dir=rtl] .hero-tag{padding:16px 20px 16px 16px}
+.hero-tag small{grid-column:1;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+[lang=ar] .hero-tag small{font-size:12px}
+.hero-tag b{grid-column:1;font:400 19px/1.2 var(--serif);white-space:nowrap}
+.hero-tag span{grid-column:1;font-size:13px;color:var(--muted)}
+.hero-tag .ic{grid-column:2;grid-row:1/4;width:38px;height:38px;padding:11px;border-radius:50%;background:var(--ink);color:#fff;transition:scale .3s var(--ease)}
+[dir=rtl] .hero-tag .ic{scale:-1 1}
+.hero-tag:hover{box-shadow:0 24px 50px -22px rgba(80,20,45,.5)}
+.hero-tag:hover .ic{scale:1.08}
+[dir=rtl] .hero-tag:hover .ic{scale:-1.08 1.08}
+.hero.go .arch,.hero.go .hero-tag{opacity:1;transform:none}
+.hero.go .arch-line{opacity:1}
 .hero-copy{position:relative;max-width:700px;padding:clamp(56px,7vw,110px) var(--pad)}
 .hero-title{font-size:clamp(52px,7.4vw,118px);line-height:.96;margin:0 0 28px}
 [lang=ar] .hero-title{font-size:clamp(46px,6.4vw,96px);line-height:1.25}
@@ -152,22 +169,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.04;lett
 .ring text{font:500 11.5px "Jost",sans-serif;letter-spacing:.22em;fill:var(--ink)}
 .ring-dress{position:absolute;inset:25%;overflow:hidden;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .ring-dress img{width:100%;height:100%;object-fit:cover;scale:1.45;transform-origin:50% 22%;animation:swing 6s ease-in-out infinite}
-.hero-bg .marble{display:block;width:100%;height:100%}
-.hero-sign{position:absolute;inset:0;z-index:-1;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,2vw,30px);padding-inline-start:28%;transform:translate3d(calc(var(--mx)*14px),calc(var(--my)*10px),0);transition:transform .9s var(--ease)}
-.sign-glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 36% 52% at 64% 52%,rgba(255,46,154,.3),rgba(255,46,154,.09) 60%,transparent 100%);opacity:0;transition:opacity 2s ease 1.6s}
-[dir=rtl] .sign-glow{background:radial-gradient(ellipse 36% 52% at 36% 52%,rgba(255,46,154,.3),rgba(255,46,154,.09) 60%,transparent 100%)}
-.hero-title{text-shadow:0 0 30px rgba(255,250,248,.95),0 0 2px rgba(255,250,248,.9)}
-.hero.go .sign-glow{opacity:1;animation:breathe 6s ease-in-out 3.6s infinite}
-@keyframes breathe{50%{opacity:.7}}
-.neon-word{display:flex;gap:clamp(10px,1.3vw,20px);direction:ltr}
-.neon-word i,.neon-dress{opacity:.14}
-.neon-word i{display:grid;place-items:center;width:clamp(74px,10.5vw,180px);height:clamp(74px,10.5vw,180px);padding-top:.06em;border:clamp(4px,.42vw,7px) solid #ff2e9a;border-radius:50%;font:500 clamp(32px,4.8vw,80px)/1 "Jost",sans-serif;font-style:normal;color:#ff2e9a;text-shadow:0 0 2px #fff,0 0 10px #ff2e9a,0 0 24px rgba(255,46,154,.8),0 0 48px rgba(255,46,154,.5);box-shadow:0 0 2px #fff,0 0 12px #ff2e9a,0 0 30px rgba(255,46,154,.6),inset 0 0 12px rgba(255,46,154,.55)}
-.neon-dress{width:clamp(250px,33vw,540px);height:clamp(250px,33vw,540px);color:#ff2e9a;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 8px #ff2e9a) drop-shadow(0 0 22px rgba(255,46,154,.7))}
-.hero.go .neon-word i{animation:tubeOn 1.1s linear forwards;animation-delay:calc(.9s + var(--n)*.16s)}
-.hero.go .neon-word i:nth-child(3){animation:tubeOn 1.1s linear 1.22s forwards,buzz 9s linear 5s infinite}
-.hero.go .neon-dress{animation:tubeOn 1.3s linear 1.65s forwards}
-@keyframes tubeOn{0%{opacity:.14}8%{opacity:.9}12%{opacity:.2}20%{opacity:1}24%{opacity:.35}34%,100%{opacity:1}}
-@keyframes buzz{0%,91%,93.5%,96%,100%{opacity:1}92%,95%{opacity:.35}}
 .show-arch{position:relative;width:100%;max-width:480px;aspect-ratio:4/5;margin-inline:auto;overflow:hidden;border-radius:999px 999px 0 0;background:#f6efec;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 26px rgba(255,79,176,.6),0 0 80px rgba(255,79,176,.25);animation:glow 5s ease-in-out infinite}
 .show-arch .marble{position:absolute;inset:0;width:100%;height:100%}
 .rack{position:absolute;inset:0}
@@ -475,13 +476,12 @@ legend{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;padding:0;f
   .hd-nav{display:none}
   .menu-btn{display:grid}
   .site-header{height:68px}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero{padding-bottom:58vw}
-  .hero-sign{padding:0 0 4vw;justify-content:flex-end}
-  .sign-glow,[dir=rtl] .sign-glow{background:radial-gradient(ellipse 60% 30% at 50% 78%,rgba(255,46,154,.3),transparent 100%)}
-  .neon-word i{width:15vw;height:15vw;font-size:7vw;border-width:3px}
-  .neon-dress{width:58vw;height:58vw}
-  .hero-veil,[dir=rtl] .hero-veil{background:linear-gradient(180deg,rgba(255,250,248,0) 0%,rgba(255,250,248,.55) 55%,rgba(255,250,248,.8) 100%)}
+  .hero{grid-template-columns:1fr;min-height:0;gap:0;padding:0 0 64px}
+  .hero::before{inset-block:auto 0;width:100%;height:52%}
+  .hero-art{width:min(68vw,360px);margin:24px auto 0}
+  .hero-tag{inset-inline-start:-12%;bottom:7%;padding:12px 12px 12px 16px;column-gap:14px}
+  .hero-tag b{font-size:16px}
+  .hero-tag .ic{width:32px;height:32px;padding:9px}
   .hero-copy{padding:56px var(--pad) 10px}
   .hero-stats{margin-top:40px}
   .story,.showroom,.pdp,.co{grid-template-columns:1fr}
@@ -513,6 +513,6 @@ legend{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;padding:0;f
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  [data-reveal],.rv,.neon-word i,.neon-dress,.sign-glow{opacity:1!important;transform:none!important}
+  [data-reveal],.rv,.arch,.arch-line,.hero-tag{opacity:1!important;transform:none!important}
   .ln>span{transform:none!important}
 }

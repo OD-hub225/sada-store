@@ -103,11 +103,10 @@ function renderHome() {
   const catImg = { jalabiya: 'raspberry-dress', toob: 'lemon-lace-toob', kaftan: 'pistachio-kaftan', evening: 'cocoa-sequin-gown' };
   const bandDress = ['lilac-tulle-gown', 'ruby-jalabiya', 'pistachio-kaftan', 'champagne-wrap', 'raspberry-dress'];
   const words = [...CATS.map(c => t('cat_' + c)), 'Soirée'].map((w, i) => `<span>${w}<img class="band-dress" src="assets/img/${bandDress[i]}.webp" alt="" loading="lazy" onerror="imgFail(this)"></span>`).join('');
-  const loved = ['blush-puff-gown', 'lilac-tulle-gown', 'raspberry-dress', 'champagne-wrap'].map(byId);
+  const hf = byId('lilac-tulle-gown');
+  const loved = ['blush-puff-gown','lilac-tulle-gown', 'raspberry-dress', 'champagne-wrap'].map(byId);
   return `
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true">${MARBLE}</div>
-    <div class="hero-veil" aria-hidden="true"></div>
     <div class="hero-copy">
       <p class="eyebrow rv"><span class="num">—</span>${t('hero_eyebrow')}</p>
       <h1 class="hero-title"><span class="ln"><span>${t('hero_l1')}</span></span><span class="ln"><span>${t('hero_l2')} <em>${t('hero_em')}</em></span></span></h1>
@@ -119,10 +118,10 @@ function renderHome() {
         <li><b>S–XXL</b><span>${t('stat_3')}</span></li>
       </ul>
     </div>
-    <div class="hero-sign" aria-hidden="true">
-      <div class="sign-glow"></div>
-      <div class="neon-word">${'SADA'.split('').map((c, i) => `<i style="--n:${i}">${c}</i>`).join('')}</div>
-      <svg class="neon-dress"><use href="#i-dress"/></svg>
+    <div class="hero-art">
+      <span class="arch-line" aria-hidden="true"></span>
+      <div class="arch" aria-hidden="true">${MARBLE}<img class="arch-dress" src="${hf.img}" alt="" onerror="imgFail(this)"></div>
+      <a class="hero-tag" href="#/product/${hf.id}"><small>${t('tag_' + (hf.tag || 'new'))}</small><b>${hf.name[lang]}</b><span>${money(hf.price)}</span>${icon('arrow')}</a>
     </div>
   </section>
 
